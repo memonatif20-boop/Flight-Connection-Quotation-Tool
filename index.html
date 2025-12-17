@@ -305,17 +305,6 @@ input[type="text"]:focus, input[type="number"]:focus, input[type="date"]:focus, 
   .inline-input input { width:120px; }
   .inline-input label { width:140px; }
 
-  <!-- Add this after your existing header >
-<div class="progress-container no-print">
-  <div class="progress-bar">
-    <div class="progress-step active" data-step="1">1. Client Info</div>
-    <div class="progress-step" data-step="2">2. Flights</div>
-    <div class="progress-step" data-step="3">3. Hotels</div>
-    <div class="progress-step" data-step="4">4. Add-ons</div>
-    <div class="progress-step" data-step="5">5. Calculate</div>
-  </div>
-</div>
-
   /* Quotation Search Styles */
   .search-container {
     margin-bottom: 15px;
@@ -726,6 +715,17 @@ input[type="text"]:focus, input[type="number"]:focus, input[type="date"]:focus, 
     <button id="btnSaveQuotation" class="ghost">Save Quotation</button>
     <button id="btnLoadQuotation" class="ghost">Load Quotation</button>
     <button id="btnDashboard" class="ghost">Dashboard</button>
+  </div>
+</div>
+
+<!-- Add this after your existing header -->
+<div class="progress-container no-print">
+  <div class="progress-bar">
+    <div class="progress-step active" data-step="1">1. Client Info</div>
+    <div class="progress-step" data-step="2">2. Flights</div>
+    <div class="progress-step" data-step="3">3. Hotels</div>
+    <div class="progress-step" data-step="4">4. Add-ons</div>
+    <div class="progress-step" data-step="5">5. Calculate</div>
   </div>
 </div>
 
@@ -5595,7 +5595,6 @@ function saveQuotation() {
     localStorage.setItem('savedQuotations', JSON.stringify(allQuotations));
     
     // Save to Firebase
-    const agent = getCurrentAgent();
     if (agent && agent.id) {
       window.firebaseDB.saveData('umrah_quotations', agent.id, { 
         quotations: allQuotations, 
